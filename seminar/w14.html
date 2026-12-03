@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>20대가 실제로 가장 힘들어하는 것 — 마지막 수업</title>
+<style>
+:root{--navy:#1E2761;--ice:#CADCFC;--coral:#F96167;--ink:#26324B;--mut:#6B7590;--tint:#EEF3FC;--pink:#FDECEC;--green:#2C6E49}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#f4f6fb;color:var(--ink);line-height:1.6}
+#app{max-width:780px;margin:0 auto;min-height:100vh;background:#fff}main{padding:16px 20px 30px}
+h1{font-size:30px;color:var(--navy);margin:6px 0}h2{font-size:22px;color:var(--navy);margin:8px 0 4px}
+p{margin:0 0 10px;font-size:15.5px}.sub{color:var(--mut);font-size:14px}.fine{font-size:12px;color:var(--mut)}
+.steps{display:flex;gap:3px;margin-bottom:6px;flex-wrap:wrap}.steps span{flex:1;min-width:52px;text-align:center;font-size:11px;padding:4px 0;border-radius:6px;background:var(--tint);color:var(--mut)}
+.steps span.done{background:var(--ice);color:var(--navy)}.steps span.cur{background:var(--navy);color:#fff;font-weight:700}
+.backbtn{font:inherit;font-size:13px;background:none;border:0;color:var(--navy);cursor:pointer;padding:4px 0}
+.card{background:var(--tint);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px}.card.hard{background:var(--pink)}.card .k{font-size:12px;font-weight:700;color:var(--navy);letter-spacing:1px;margin-bottom:6px}
+.warn{color:#c5383e;font-weight:700}
+.fld{display:block;margin:14px 0;font-size:15px;font-weight:700;color:var(--navy)}.fld.small{font-size:13.5px;margin:8px 0}
+.fld input:not([type]),.fld textarea,.predrow input{display:block;width:100%;font:inherit;font-weight:400;color:var(--ink);padding:9px 12px;border:2px solid var(--ice);border-radius:10px;margin-top:6px;background:#fff}
+.fld textarea:focus,.fld input:focus{outline:none;border-color:var(--navy)}
+.fld input[type=range]{display:block;width:100%;margin-top:6px}.hint{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.role{display:grid;grid-template-columns:70px 1fr 110px;gap:8px;align-items:center;margin:6px 0;font-size:13.5px}.role b{color:var(--navy)}.role span{color:var(--mut)}.role input{font:inherit;padding:6px 8px;border:2px solid var(--ice);border-radius:8px}
+button{font:inherit;cursor:pointer}
+.go{display:block;width:100%;background:var(--navy);color:#fff;border:0;padding:14px;border-radius:12px;font-size:16px;font-weight:700;margin-top:14px}.go:disabled{opacity:.35;cursor:default}
+.go.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.need{display:none;color:#c5383e;font-size:13px;margin:10px 0 0}
+.path,.home{border:2px solid var(--tint);border-radius:14px;padding:12px 14px;margin:12px 0}.path.sel,.home.sel{border-color:var(--navy);box-shadow:0 2px 10px rgba(30,39,97,.12)}.home.blocked{opacity:.75;background:#fafafa}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.ph b{font-size:17px;color:var(--navy)}.ph span{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:5px 6px;border-bottom:1px solid #eef1f7}th{color:var(--mut);font-weight:700;white-space:nowrap;width:1%}
+.pick{margin:6px 6px 0 0;background:#fff;color:var(--navy);border:2px solid var(--ice);border-radius:10px;padding:9px 14px;font-weight:700}.pick.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.prow{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:14px}.prow span{flex:1}
+.mini{background:#fff;border:2px solid var(--ice);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--navy)}.mini.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tally{font-weight:700;color:var(--navy);margin:8px 0 0}
+.clause{border:2px solid var(--tint);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}.clause label{display:flex;gap:8px;cursor:pointer}.clause input{margin-top:5px}
+.clause.hit{border-color:#9cc9ad;background:#F1F8F3}.clause.miss{border-color:var(--coral);background:var(--pink)}.clause.soft{border-color:#E8C77A;background:#FFF8E6}.ct{font-size:14.5px;margin-bottom:6px}.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.clause textarea,.evalg textarea{width:100%;font:inherit;font-size:14px;padding:6px 10px;border:2px solid var(--ice);border-radius:8px}.mine{font-size:13.5px;color:var(--navy);margin:4px 0}.prog{font-weight:700;color:var(--navy)}
+.evalg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.evalg label{font-size:13px;font-weight:700;color:var(--navy)}.fin{font-size:13.5px;margin:8px 0 0;color:var(--ink)}.pick:disabled{opacity:.4;cursor:default}
+@media (max-width:560px){.evalg{grid-template-columns:1fr}}
+.clause .why{margin-top:8px;font-size:13.5px;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;background:#FFF8E6;border-radius:8px;padding:8px 10px;cursor:pointer}.chk input{margin-top:4px}
+.reveal{margin-top:10px;background:var(--pink);border-radius:8px;padding:10px 12px;font-size:14px}.reveal.ok{background:#E6F0EA}
+.predrow{display:flex;align-items:center;gap:8px;margin-top:6px}.predrow input{width:120px;display:inline-block;margin:0}.diff{font-weight:700;color:var(--navy)}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.big3>div{background:var(--tint);border-radius:12px;padding:12px 6px;text-align:center}.big3 .n{font-size:21px;font-weight:700;color:var(--navy)}.big3 .l{font-size:12px;color:var(--mut)}.neg{color:#c5383e!important}
+.ev,.dec{border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--tint);animation:flip .5s ease}.ev.bad{background:var(--pink)}.ev.good{background:#E6F0EA}.dec{background:#fff;border:2px solid var(--navy)}
+.ev b,.dec>b{font-size:17px;color:var(--navy)}.ev p,.dec p{margin:6px 0 0}
+.evk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;background:#fff;color:var(--navy);border-radius:999px;padding:2px 10px;margin-bottom:6px;border:1px solid var(--ice)}.dec .evk{background:var(--navy);color:#fff}
+.badge{font-size:12.5px;color:#8A4B00;background:#FFF3D6;border-radius:8px;padding:4px 10px;margin:0 0 6px 6px;display:inline-block}
+@keyframes flip{from{transform:rotateY(70deg);opacity:0}to{transform:none;opacity:1}}
+.opt{display:block;width:100%;text-align:left;background:var(--tint);border:2px solid transparent;border-radius:10px;padding:10px 12px;margin:8px 0 0}.opt.on{border-color:var(--navy);background:#fff;font-weight:700}
+.out{margin-top:10px;background:#FFF8E6;border-radius:8px;padding:10px 12px;font-size:14.5px}
+details.roles{background:#fafbfe;border:1px solid #e6eaf3;border-radius:12px;padding:8px 14px;margin:10px 0}details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+table.res th,table.res td{text-align:right}table.res th:first-child{text-align:left}table.res td.txt{text-align:left;font-size:12.5px}th.me{color:var(--navy)}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.sum>div{background:var(--tint);border-radius:10px;padding:10px 12px}.sum span{display:block;font-size:12px;color:var(--mut)}.sum b{font-size:16px;color:var(--navy)}
+details.record{border:1px solid #e6eaf3;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14px}details.record p{font-size:14px;margin:6px 0}.yr{border-left:3px solid var(--ice);padding:4px 0 4px 10px;margin:8px 0}
+footer{padding:14px 20px 24px;font-size:11.5px;color:var(--mut);border-top:1px solid #e6eaf3}
+.mgrbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.mgrbar input[type=password]{font:inherit;padding:7px 10px;border:2px solid var(--ice);border-radius:8px}.auto{font-size:13px;color:var(--mut)}
+table.mgr td{text-align:left}table.mgr tr[data-i]{cursor:pointer}table.mgr tr[data-i]:hover{background:var(--tint)}tr.me{background:#FFF8E6}
+.mems{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}.mems input{font:inherit;font-weight:400;padding:8px 10px;border:2px solid var(--ice);border-radius:8px}
+.when{font-size:12.5px;font-weight:700;color:var(--coral);letter-spacing:1px;margin-top:4px}.q{font-weight:700;color:var(--navy);font-size:15px}.card.talk{background:#FFF8E6;font-size:14px}
+.info{background:#E6F0EA;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:14.5px}.info .k{font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px}.info ul{margin:0;padding-left:18px}.info li{margin:4px 0}.doc{display:block;font-size:13.5px;background:#fff;border-radius:8px;padding:6px 10px;margin-top:6px;color:var(--ink)}
+.data{border:2px solid var(--navy);border-radius:12px;padding:12px 16px;margin:12px 0}.data .k{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px}.drow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:baseline;margin:6px 0;font-size:14px}.drow b{font-size:18px;color:var(--coral)}.card.soft{background:#FFF8E6;font-size:14px}
+@media (max-width:560px){.drow{grid-template-columns:1fr}}
+.story p{margin:0 0 10px;line-height:1.75}.starter{font-size:13.5px;color:var(--mut);background:#fff;border-left:3px solid var(--ice);padding:6px 10px;margin:6px 0 4px}.cnt{font-size:11.5px;font-weight:400;color:#c5383e;margin-left:6px}.cnt.ok{color:var(--green)}.gq{display:block;font-weight:400;color:var(--ink);font-size:14.5px;margin:4px 0}.card.talk ul{margin:6px 0 0;padding-left:20px}.card.talk li{margin:3px 0}
+@media print{.go,.backbtn,.steps,footer{display:none}details{display:block}}
+</style></head><body><div id="app"><main id="main"></main>
+<footer>이야기 속 인물은 모두 가상이고, 숫자는 2024~2026년 조사·통계·보도에서 가져왔습니다. 혼자 감당하기 어려울 때: 자살예방상담 109 · 정신건강 위기상담 1577-0199 (24시간) · 고용노동부 상담 1350.</footer></div>
+<script>
+/* ===== 교수용 수집 설정 =====
+ 구글 Apps Script 웹 앱 주소를 아래 따옴표 안에 붙여 넣으세요. (설정 방법: 40_운영/종합실습 매니저 설정.md)
+ 비워 두면 아무것도 보내지 않고, 페이지는 그대로 동작합니다. 주소 끝에 ?api=웹앱주소 를 붙여도 됩니다. */
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyE6sqT78uTvQ3udsPIYMmSrQ3G_8Q3OVJvXTqpz6MI2JK0wx0TeHKJPBdD9YdVkmN7/exec";
+const API=(new URLSearchParams(location.search).get("api"))||SHEET_URL;
+
+"use strict";
+/* ===== 20대가 실제로 가장 힘들어하는 것 — 조사 기반 카드 =====
+ data: 조사 결과 / story: 한 사람의 이야기(가상) / ask: 각자 / group: 조 / help: 다 쓴 뒤 보는 것 */
+const CARDS=[
+ {id:"relation",t:"사람이 멀어질 때",theme:"관계",
+  data:[["33.5%","청년 고민 편지 1만 1,919건 중 '연애·인간관계' — 취업·진로·직장보다 많은 1위"],["12.0% · 11.7%","같은 분석에서 '대학생활·진로', '직장생활·이직'"]],
+  src:"청년재단·서울대 김석호 교수팀, 온기우편함 편지 분석(2018~2025 상반기), 서울신문 2026.4.6",
+  story:["서윤(26, 가명)은 입사 후 처음 맞은 생일에 메시지를 열한 개 받았다. 그중 아홉 개는 단체방 알림이었다. 대학 때 매일 점심을 같이 먹던 친구 셋 중 하나는 지방 연구소로, 하나는 대학원으로 갔다. 처음 몇 달은 '조만간 보자'를 주고받았지만, 날짜를 잡자는 말은 아무도 먼저 하지 않았다.", "3년 만난 사람과는 지난봄에 헤어졌다. 크게 싸운 것도 아니었다. 둘 다 바빴고, 만나면 피곤했고, 어느 날 '우리 요즘 왜 만나지?'라는 말이 나왔다.", "요즘 서윤은 퇴근길에 연락처를 내려 보다가 멈춘다. 대학 동기 J에게 연락하고 싶은데, 마지막 대화가 1년 전 '생일 축하해'다. '갑자기 연락하면 무슨 일 있나 싶겠지. 힘들어서 연락한 것처럼 보이면 어떡하지.' 서윤은 결국 J의 SNS에 '좋아요'만 누르고 잔다."],
+  ask:"서윤이 J에게 메시지를 보내지 못하는 이유를 두 가지 이상 찾아 주세요. 하나는 <b>서윤의 마음 안</b>에 있는 이유, 하나는 <b>서윤의 생활(일·거리·시간)</b>에 있는 이유로요. 그리고 둘 중 무엇이 더 큰 벽인지, 왜 그런지 적어 주세요.",
+  starter:"서윤이 망설이는 건 ___ 때문이기도 하지만, 더 큰 이유는 ___ 같다. 왜냐하면 ___.",
+  talk:["졸업하고 나면 가장 먼저 멀어질 것 같은 관계는 어떤 관계일까?", "'조만간 보자'는 왜 잘 지켜지지 않을까?", "먼저 연락하는 쪽이 왜 손해 보는 느낌이 들까?"],
+  group:"관계를 이어 가기 어렵게 만드는 것을 <b>① 내 마음 ② 생활 조건 ③ 관계를 맺는 방식</b>으로 나눠 정리해 주세요. 그중 하나를 골라 '이렇게 해 보면 어떨까'를 덧붙여 주세요.",
+  help:["오래 연락하지 않던 사람에게 먼저 연락하면, 받는 사람은 보낸 사람이 예상한 것보다 훨씬 더 반가워한다는 실험 결과가 있습니다(Liu 외, Journal of Personality and Social Psychology 2023, 13개 실험·5,900여 명).","11주차 게임에서도 보았듯, 관계는 저절로 유지되지 않고 누군가 먼저 움직여야 이어집니다.","익명으로 고민 편지를 보내면 손편지 답장을 받는 '온기우편함' 같은 곳도 있습니다."]},
+ {id:"mind",t:"\"다들 버티는데 내가 약한 거겠지\"",theme:"마음",
+  data:[["32.2%","19~34세 청년 중 최근 1년 번아웃 경험 (여성 36.2%, 남성 28.6%)"],["20만 6,629명","2025년 우울증으로 진료받은 20대 — 전 연령대 중 가장 많음(전체의 약 18%)"],["54.8%","경기도 청년 마음상담 652건 중 고민 유형 '정신건강'. 마음 상태는 불안 51.5%, 우울 42.9%, 막막함 42.3%"]],
+  src:"국무조정실 2024 청년의 삶 실태조사(2025.3 발표) · 건강보험심사평가원 통계(파이낸셜뉴스 2026.8 보도) · 경기청년 마음상담소 분석(2026)",
+  story:["민재(28, 가명)는 팀에서 '믿고 맡기는 사람'이다. 마감을 어긴 적이 없고, 부탁을 거절한 적도 없다. 반년쯤 전부터 일요일 저녁이 되면 가슴이 답답했다. 처음엔 주말이 끝나서 그런 줄 알았다. 요즘은 월요일 아침 지하철에서 숨이 가빠져 한 정거장 일찍 내려 걷는다.", "주말엔 계획한 일을 하나도 못 하고 침대에서 영상만 본다. 저녁이 되면 '하루를 버렸다'는 생각에 더 지친다. 친구가 '요즘 어때?'라고 물으면 '바빠, 그냥 그렇지'라고 답한다.", "지난주 점심시간에 '번아웃 자가진단'을 검색했다. 체크 항목 대부분에 해당했다. 병원 예약 페이지까지 들어갔다가 닫았다. '나보다 힘든 사람이 얼마나 많은데. 일도 잘하고 있잖아. 병원까지 갈 일은 아니지. 기록이 남으면 나중에 문제가 되지 않을까.'"],
+  ask:"민재가 예약 페이지를 닫으며 한 생각 네 가지 중에서, <b>가장 그럴듯하게 들리는 것</b>과 <b>사실과 가장 다를 것 같은 것</b>을 하나씩 골라 이유와 함께 적어 주세요. 그리고 민재가 '도움이 필요하다'고 인정하려면 무엇이 달라져야 할지 생각해 보세요.",
+  starter:"민재의 생각 중 '___'는 그럴듯하지만, ___라는 점에서 사실과 다를 수 있다. 민재에게 필요한 건 ___.",
+  talk:["'일을 잘한다'와 '괜찮다'는 같은 걸까?", "'이 정도로 힘들면 도움을 받아도 된다'는 기준은 누가 정할까?", "병원이나 상담에 대해 들어 본 이야기, 떠오르는 이미지는 어떤 거야?"],
+  group:"힘들다는 신호를 <b>① 스스로 알아차리기 어렵게 만드는 것</b>과 <b>② 알아차리고도 도움을 구하지 않게 만드는 것</b>을 나눠 적어 주세요. 그리고 친구가 민재라면 어떤 말로 다가갈지 한 문장으로 써 주세요.",
+  help:["우울과 불안은 의지가 약해서 생기는 것이 아니라, 치료하면 나아지는 상태입니다. 2주 넘게 일상이 무너지면 전문가와 이야기해 볼 때입니다.","정신건강 위기상담 1577-0199, 자살예방상담 109는 24시간 운영됩니다. 지역 정신건강복지센터와 직장인 대상 근로자지원프로그램(EAP)에서도 상담을 받을 수 있고, 정부의 심리상담 지원 사업도 있습니다(대상은 보건복지부·센터에서 확인).","감정을 말로 표현하는 것만으로도 마음의 경보가 잦아든다는 연구가 있습니다(Lieberman 외, 2007).","'기록이 남으면 문제가 될까' — 진료 기록은 본인 동의 없이 회사에 전달되지 않습니다(의료법). 다만 민간 보험에 새로 가입할 때 알려야 할 수 있으니, 걱정되면 진료 전에 물어볼 수 있습니다."]},
+ {id:"firstjob",t:"그만둘까, 버틸까",theme:"첫 직장",
+  data:[["64.8%","중소기업에 다니는 청년 중 첫 직장 입사 1년 안에 퇴사를 결심했거나 심각하게 고민한 비율"],["41.8% · 30.4% · 24.6%","그 이유: 낮은 급여·복리후생 / 경직된 조직문화 / 야근·주말 근무 등 일과 생활의 균형"]],
+  src:"대한상공회의소, 중소기업 청년 조기 퇴사 및 정착 실태조사(2026.11, 재직 청년 366명·인사담당자 451명)",
+  story:["하은(25, 가명)은 입사 8개월째다. 면접에서 들은 '수평적인 문화'와 달리, 회의에서 먼저 말하는 신입은 없다. 지난달 팀장이 지나가듯 한 '요즘 애들은 끈기가 없어'라는 말이 하루 종일 머리에 남았다.", "일이 싫은 건 아니다. 처음 맡은 기능이 출시되던 날은 혼자 몰래 기뻤다. 문제는 그 기능이 3주 연속 야근으로 만들어졌다는 것, 그리고 계약서를 다시 보니 그 야근이 이미 연봉에 '포함'되어 있었다는 것이다.", "메모장에는 '퇴사해야 하는 이유'가 스물세 줄 있다. '남아야 하는 이유'는 네 줄이다. 그런데 하은에게는 그 네 줄이 더 무겁게 느껴진다. '1년도 못 채우면 다음 회사에서 뭐라고 생각할까.' '부모님께 뭐라고 말하지.' '다른 데 가도 똑같으면?'"],
+  ask:"하은의 '남아야 하는 이유' 네 줄 중 세 줄은 이야기에 나왔습니다. <b>마지막 한 줄은 무엇일까요?</b> 상상해서 써 보고, 네 줄이 스물세 줄보다 무겁게 느껴지는 이유를 적어 주세요.",
+  starter:"하은의 네 번째 이유는 '___'일 것 같다. 이 네 줄이 무거운 건 ___ 때문이다.",
+  talk:["'버틴다'는 말을 들으면 떠오르는 사람이 있어?", "그만두는 게 실패처럼 느껴지는 건 누구의 시선 때문일까?", "'다른 데 가도 똑같으면?'은 맞는 걱정일까, 두려움일까?"],
+  group:"그만둘지 버틸지 결정하기 전에 <b>스스로에게 던져 볼 질문 세 가지</b>를 만들어 주세요. (예: '이 문제는 회사를 옮기면 사라지는 문제인가, 나와 함께 옮겨 가는 문제인가?')",
+  help:["1년 안에 그만두고 싶어지는 건 드문 일이 아닙니다. 위 조사에서 청년 셋 중 둘이 그랬습니다.","그만두려는 이유가 '일', '사람', '나' 중 어디에 있는지 나눠 적어 보면, 옮겨서 해결되는 문제인지 아닌지가 보이기도 합니다(5주차 이직 이야기).","부당한 대우가 이유라면 혼자 판단하지 말고 고용노동부 1350에 물어볼 수 있습니다(8주차)."]},
+ {id:"pause",t:"석 달만 쉬려 했는데",theme:"멈춤",
+  data:[["68만 명","일도 구직도 하지 않고 '그냥 쉬었다'는 20·30대 (2026년 8월). 15~29세가 꼽은 이유 1위는 '원하는 일자리를 찾기 어려워서'(35.2%)"],["29.6% vs 54.1%","구직을 멈춘 청년과, 계속 일자리를 찾던 청년의 이듬해 취업률"],["5.2%","거의 집에만 있는 청년 — 2년 전(2.4%)의 두 배. 이유는 취업의 어려움 32.8%, 인간관계의 어려움 11.1%"]],
+  src:"국가데이터처 경제활동인구조사(2026.8, 파이낸셜뉴스·MTN 2026.11 보도) · 국무조정실 2024 청년의 삶 실태조사",
+  story:["도윤(27, 가명)은 첫 회사를 그만둘 때 '석 달만 쉬고 다시 시작하자'고 했다. 처음 한 달은 정말 좋았다. 늦잠을 자고, 미뤄 둔 게임을 하고, 운동도 시작했다.", "두 달째, 채용 공고를 열었는데 '경력 2년 이상'이라는 말이 계속 눈에 걸렸다. 석 달째, 동기 모임에서 '요즘 뭐 해?'라는 질문에 '좀 쉬면서 준비 중'이라고 답하고 일찍 나왔다. 그 뒤로 모임 공지에 답하지 않았다.", "지금은 1년이 지났다. 하루는 점점 늦게 시작된다. 이력서 파일은 '최종_진짜최종'까지 있는데, 공백 기간을 어떻게 설명할지 몰라 지원 버튼을 누르지 못한다. 부모님은 아무 말도 하지 않으신다. 도윤은 그 침묵이 더 무겁다."],
+  ask:"도윤의 1년에서 <b>'쉼'이 '고립'으로 바뀐 순간</b>은 언제였다고 생각하나요? 그 순간을 하나 골라, 그때 도윤 안에서 무슨 일이 일어났을지 적어 주세요.",
+  starter:"나는 ___ 때가 전환점이었다고 본다. 그때 도윤은 ___라고 느꼈을 것 같다.",
+  talk:["쉬는 것과 숨는 것은 어떻게 다를까?", "'요즘 뭐 해?'라는 질문이 왜 그렇게 무거웠을까?", "부모님의 침묵은 도윤에게 어떤 의미였을까?"],
+  group:"도윤이 다시 움직이기 위한 <b>아주 작은 첫걸음</b> 세 가지를 생각해 주세요. 그리고 친구가 도윤이라면, 비난이나 조언 없이 건넬 수 있는 <b>연락 한 줄</b>을 써 주세요.",
+  help:["쉬는 것 자체는 문제가 아닙니다. 쉬는 동안 사람과의 연결이 끊기고 '다시 시작할 수 없을 것 같은 마음'이 커지는 것이 더 큰 문제가 되곤 합니다.","'쉬었음' 청년 10명 중 8명은 이미 일해 본 사람들이었습니다. 멈춘 사람이 특별히 부족한 사람이 아닙니다.","지자체 청년센터, 고용센터의 취업 지원 제도, 고립·은둔 청년 지원 사업이 있습니다. 거창한 계획보다 '한 사람에게 답장하기'가 첫걸음이 되기도 합니다."]},
+ {id:"compare",t:"나는 뭘 하고 있지",theme:"비교와 의미",
+  data:[["80명 / 100명","'남의 급을 매긴다'고 답한 청년"],["14명 / 100명","'일에서 의미를 느낀다'고 답한 청년"],["5.4%","청년 고민 편지 중 '삶의 방향과 공허함' — 30대에 가까워질수록 늘어남"]],
+  src:"경향신문 창간기획 '춘추정병시대'(2026.10, 청년 100명 인터뷰 — 표본조사는 아님) · 온기우편함 편지 분석",
+  story:["지아(29, 가명)는 나쁘지 않은 회사에 다닌다. 연봉도, 동료도, 일도 '나쁘지 않다'. 그런데 잠들기 전 SNS를 넘기다 보면 그 '나쁘지 않다'가 점점 초라해진다. 동기는 팀장이 됐고, 대학 친구는 신혼집 사진을 올렸고, 2년 후배는 외국 회사로 옮겼다.", "지아는 안다. SNS에는 좋은 장면만 올라온다는 걸. 알면서도 비교가 멈추지 않는다.", "더 괴로운 건, 비교가 끝나고 나면 '그래서 나는 뭘 원하는데?'라는 질문에 답이 없다는 것이다. 다른 사람이 가진 게 부러운 건지, 내가 원하는 게 따로 있는데 모르는 건지 구분이 되지 않는다."],
+  ask:"지아가 부러워하는 세 장면(승진, 신혼집, 이직) 중 하나를 골라 주세요. 지아가 정말 원하는 건 <b>그 장면 자체</b>일까요, <b>그 장면이 상징하는 무엇</b>일까요? 그 '무엇'이 무엇일지 구체적으로 적어 주세요.",
+  starter:"지아가 ___를 부러워하는 건, 사실 ___를 원해서일 수 있다. 그렇게 생각하는 이유는 ___.",
+  talk:["최근에 누군가가 부러웠던 순간, 진짜로 부러웠던 건 뭐였어?", "'나쁘지 않다'는 왜 만족이 되지 못할까?", "비교가 오히려 나를 움직이게 한 적도 있었어?"],
+  group:"비교를 '내가 원하는 것을 알아내는 단서'로 바꿔 보세요. <b>부러움 → 그 안에 숨은 바람 → 지금 할 수 있는 작은 것</b> 순서로 예를 하나 만들어 주세요.",
+  help:["8주차: 뒤처졌다고 느낄 때 비교하는 대상은 대개 '눈에 보이는' 사람들입니다. 그들이 전체는 아닙니다.","4주차: 의미는 미리 찾아지기보다, 무언가를 잘하게 되면서 생겨나는 경우가 많았습니다.","비교 대상을 '남'이 아니라 '1년 전의 나'로 바꿔 보는 연습을 하는 사람도 있습니다."]},
+ {id:"tell",t:"\"괜찮아, 잘 지내\"",theme:"털어놓기",
+  data:[["41명 / 100명","'속내를 모두 털어놓을 사람이 없다'고 답한 청년"],["\"제가 못 버틴 거죠?\"","청년 마음상담에서 반복적으로 나온 말 — 힘든 이유를 자기 탓으로 돌리는 경향"]],
+  src:"경향신문 '춘추정병시대'(2026.10, 청년 100명 인터뷰) · 경기청년 마음상담소 상담 분석 보도(2026)",
+  story:["준호(26, 가명)는 '힘들다'는 말을 거의 해 본 적이 없다. 어릴 때 부모님은 가게 일로 늘 지쳐 있었고, 준호는 '나까지 걱정을 보태면 안 된다'는 걸 일찍 배웠다.", "회사에서 큰 실수를 한 날, 퇴근길에 어머니 전화를 받았다. '밥은 먹었어?' '응, 먹었어. 괜찮아, 잘 지내.' 전화를 끊고 편의점 앞에 한참 앉아 있었다.", "친구들에게도 말하기 어렵다. 한 번 털어놓았다가 '야, 다 그래. 나는 더해'라는 답을 들은 뒤로는 말하지 않는다. 연인에게는 부담을 주기 싫다. 준호는 가끔 생각한다. '내가 힘들다고 말하면, 사람들이 나를 다르게 볼까.'"],
+  ask:"준호가 말하지 못하게 된 데는 여러 경험이 겹쳐 있습니다. 이야기에서 그 경험들을 찾아보고, <b>무엇이 가장 크게 작용했을지</b>, 그리고 <b>'야, 다 그래. 나는 더해'라는 말이 왜 문을 닫게 했을지</b> 적어 주세요.",
+  starter:"준호에게 가장 크게 작용한 건 ___였던 것 같다. 친구의 말이 문을 닫게 한 건 ___ 때문이다.",
+  talk:["누군가 힘든 이야기를 하면 나는 보통 어떻게 반응해?", "위로가 되었던 말, 오히려 닫히게 만든 말이 있었어?", "말하는 쪽과 듣는 쪽 중 어느 쪽이 더 어려워?"],
+  group:"누군가 힘들다고 털어놓을 때 <b>닫히게 만드는 말</b>과 <b>열리게 하는 말</b>을 각각 두세 개씩 모아 주세요. 각각 왜 그런지 한 줄씩 덧붙여 주세요.",
+  help:["털어놓는 건 짐을 넘기는 일이 아니라 관계를 깊게 하는 일이기도 합니다. 듣는 사람도 대개 생각보다 기꺼이 들어 줍니다.","들어 줄 때는 해결책보다 '그랬구나, 힘들었겠다'가 먼저인 경우가 많습니다.","주변에 말하기 어렵다면 109, 1577-0199, 온기우편함처럼 익명으로 말할 수 있는 곳도 있습니다."]}
+];
+if(typeof module!=="undefined") module.exports={CARDS};
+
+(function(){
+const $=id=>document.getElementById(id);
+const W=n=>Math.round(n).toLocaleString("ko-KR");
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const filled=v=>String(v||"").trim().length>=2;
+const MIN_P=20, MIN_G=30;
+const okP=v=>{ const t=String(v||"").trim(); return t==="패스"||t.length>=MIN_P; };
+const okG=v=>String(v||"").trim().length>=MIN_G;
+const qs=new URLSearchParams(location.search);
+const pick=(qs.get("cards")||"").split(",").filter(Boolean);
+const DEFAULT_CARDS=["relation","mind","compare","tell"];
+const DECK=pick.includes("all")?CARDS:CARDS.filter(c=>(pick.length?pick:DEFAULT_CARDS).includes(c.id));
+const STEPS=["시작",...DECK.map(c=>c.theme),"정리","기록"];
+let S,hist=[];
+function init(){ S={sid:Math.random().toString(36).slice(2,10)+Date.now().toString(36),step:0,team:"",members:["","","",""],pref:{},path:null,why:"",
+  a:{},info:{},fear:"",prep:"",letter:{},submitted:false}; hist=[]; render(); }
+const mem=()=>S.members.map((n,i)=>({i,n:n.trim()})).filter(m=>m.n);
+function go(n){ hist.push(JSON.stringify(S)); S.step=n; render(); sync(); }
+function back(){ if(hist.length){ S=JSON.parse(hist.pop()); render(); } }
+function head(){ return `<div class="steps">${STEPS.map((n,i)=>`<span class="${i<S.step?"done":i===S.step?"cur":""}">${n}</span>`).join("")}</div>`+(S.step>0?`<button class="backbtn" id="bk">← 이전 단계</button>`:""); }
+const need=`<p class="need" id="needhint">빈칸을 채워야 다음으로 넘어갑니다. 한 줄이면 충분합니다.</p>`;
+function ta(id,val,ph,rows){ return `<textarea id="${id}" rows="${rows||2}" placeholder="${ph||""}">${esc(val)}</textarea>`; }
+function check(){ const v=view(), n=$("next"); if(n&&v.ok){ const ok=v.ok(); n.disabled=!ok; const h=$("needhint"); if(h) h.style.display=ok?"none":"block"; } if(v.live) v.live(); }
+function bindText(map){ for(const id in map){ const el=$(id); if(el) el.oninput=e=>{ map[id](e.target.value); check(); syncSoon(); }; } }
+function view(){ const k=S.step; if(k===0) return V0; if(k<1+DECK.length) return card(DECK[k-1]); if(k===1+DECK.length) return VF; return VR; }
+function render(){ const v=view(); $("main").innerHTML=head()+v.html(); const bk=$("bk"); if(bk) bk.onclick=back; v.bind&&v.bind(); check(); window.scrollTo(0,0); }
+
+const V0={html:()=>`<p class="sub">사제동행세미나 · 마지막 수업</p><h1>20대가 실제로 가장 힘들어하는 것</h1>
+ <p>조사와 상담 기록에서 20대가 가장 많이 털어놓은 어려움 ${DECK.length}가지를 봅니다. ${DECK.map(c=>c.theme).join(", ")}. 연봉이나 계약서보다 이런 것들이 더 무겁다고 말하는 사람이 많았습니다.</p>
+ <div class="card"><div class="k">진행 방식</div>① 숫자와 한 사람의 이야기를 함께 읽는다 → ② <b>상의하기 전에</b> 각자 한 줄을 쓴다 → ③ 돌아가며 읽고, 평가 대신 질문 하나 → ④ 조의 생각을 모아 쓴다 → ⑤ '도움이 되는 것'을 본다</div>
+ <div class="card soft"><b>자기 이야기를 꺼낼 필요는 없습니다.</b> 이야기 속 인물에 대해 써도 되고, 쓰고 싶지 않은 질문에는 '패스'라고 적어도 됩니다. 서로의 답을 평가하지 말아 주세요.</div>
+ <label class="fld">조 이름<input id="team" value="${esc(S.team)}" placeholder="예: 3조"></label>
+ <div class="fld">조원 별명 (2명 이상)<div class="mems">${S.members.map((n,i)=>`<input id="m${i}" value="${esc(n)}" placeholder="조원 ${i+1}">`).join("")}</div><span class="hint">실명이 아니어도 됩니다.</span></div>
+ ${need}<button class="go" id="next">시작</button>`,
+ ok:()=>mem().length>=2,
+ bind:()=>{ bindText({team:v=>S.team=v}); S.members.forEach((_,i)=>bindText({["m"+i]:v=>S.members[i]=v})); $("next").onclick=()=>go(1); }};
+
+function card(c){ const allOk=()=>{ const a=S.a[c.id]||{m:{}}; return mem().every(m=>okP(a.m[m.i]))&&okG(a.g); };
+ return {
+ html:()=>{ const a=S.a[c.id]||(S.a[c.id]={m:{},g:""}); const idx=DECK.indexOf(c)+1;
+  return `<div class="when">${c.theme} · ${idx} / ${DECK.length}</div><h2>${c.t}</h2>
+  <div class="data"><div class="k">숫자로 본 20대</div>${c.data.map(d=>`<div class="drow"><b>${d[0]}</b><span>${d[1]}</span></div>`).join("")}<p class="fine">${c.src}</p></div>
+  <div class="ev story"><div class="evk">한 사람의 이야기 (가상)</div>${c.story.map(p=>`<p>${p}</p>`).join("")}<p class="fine">조원 한 명이 소리 내어 읽어 주세요.</p></div>
+  <div class="card"><div class="k">① 각자 먼저 — 상의하기 전에, 혼자 생각해서</div><p class="q">${c.ask}</p>
+   <p class="starter">막히면 이렇게 시작해 보세요: <i>${c.starter}</i></p>
+   ${mem().map(m=>`<label class="fld small">${esc(m.n)} <span class="cnt" id="c_${c.id}_${m.i}"></span>${ta(`p_${c.id}_${m.i}`,a.m[m.i],"두세 문장으로 (쓰고 싶지 않으면 '패스')",3)}</label>`).join("")}</div>
+  <div class="card talk"><div class="k">② 돌아가며 읽고 이야기하기</div>한 사람씩 쓴 것을 읽어 주세요. 듣는 사람은 평가하지 말고, 아래 질문 중 하나를 골라 물어봐 주세요.<ul>${c.talk.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+  <label class="fld">③ 조의 생각 <span class="cnt" id="c_g_${c.id}"></span><span class="gq">${c.group}</span>${ta("g_"+c.id,a.g,"이야기 나눈 것을 모아 주세요",4)}</label>
+  <div id="infobox">${S.info[c.id]?infoHtml(c):`<button class="go ghost" id="showinfo" disabled>④ 도움이 되는 것 보기</button>`}</div>
+  <p class="need" id="needhint">각자 칸은 두 문장 정도(20자 이상, 또는 '패스'), 조의 생각은 30자 이상 써야 넘어갑니다.</p><button class="go" id="next">${idx<DECK.length?"다음 이야기로":"정리하기"}</button>`; },
+ ok:allOk,
+ live:()=>{ const a=S.a[c.id]||{m:{}}; const b=$("showinfo"); if(b) b.disabled=!allOk();
+  mem().forEach(m=>{ const el=$(`c_${c.id}_${m.i}`); if(el){ const t=String(a.m[m.i]||"").trim(); el.textContent=t==="패스"?"패스":(t.length+"자"); el.className="cnt"+(okP(a.m[m.i])?" ok":""); } });
+  const g=$("c_g_"+c.id); if(g){ g.textContent=String(a.g||"").trim().length+"자"; g.className="cnt"+(okG(a.g)?" ok":""); } },
+ bind:()=>{ const a=S.a[c.id]; const map={["g_"+c.id]:v=>a.g=v}; mem().forEach(m=>map[`p_${c.id}_${m.i}`]=v=>a.m[m.i]=v); bindText(map);
+  const sb=$("showinfo"); if(sb) sb.onclick=()=>{ S.info[c.id]=true; $("infobox").innerHTML=infoHtml(c); sync(); };
+  $("next").onclick=()=>go(S.step+1); } }; }
+function infoHtml(c){ return `<div class="info"><div class="k">도움이 되는 것 — 정답이 아니라 참고입니다</div><ul>${c.help.map(x=>`<li>${x}</li>`).join("")}</ul></div>`; }
+
+const VF={html:()=>`<h2>정리</h2><p class="sub">${DECK.length}가지 이야기를 지나왔습니다.</p>
+ <label class="fld">조: 오늘 이야기 중 가장 마음에 남은 것과 그 이유${ta("fear",S.fear)}</label>
+ <label class="fld">조: 힘든 시기를 지나는 친구에게, 또는 나 자신에게 해 줄 수 있는 것 세 가지${ta("prep",S.prep,"1. \n2. \n3. ",4)}</label>
+ <div class="card"><div class="k">각자 — 3년 뒤의 나에게 한 줄 (선택)</div>${mem().map(m=>`<label class="fld small">${esc(m.n)}${ta("l_"+m.i,S.letter[m.i],"예: 힘들면 혼자 버티지 말고 말해",1)}</label>`).join("")}
+  <span class="hint">이 칸은 원하는 사람만 씁니다.${API?" 교수님께는 '편지도 함께 보내기'를 체크한 사람의 것만 전달됩니다.":""}</span>
+  ${API?`<label class="chk"><input type="checkbox" id="sendletter" ${S.sendLetter?"checked":""}> 편지도 함께 보내기</label>`:""}</div>
+ ${need}<button class="go" id="next">기록 보기</button>`,
+ ok:()=>filled(S.fear)&&filled(S.prep),
+ bind:()=>{ const m={fear:v=>S.fear=v,prep:v=>S.prep=v}; mem().forEach(x=>m["l_"+x.i]=v=>S.letter[x.i]=v); bindText(m);
+  const sl=$("sendletter"); if(sl) sl.onchange=()=>{ S.sendLetter=sl.checked; };
+  $("next").onclick=()=>go(S.step+1); }};
+
+const VR={html:()=>`<h2>${esc(S.team)||"우리 조"}의 기록</h2><p class="sub">${mem().map(m=>esc(m.n)).join(", ")}</p>
+ <div class="card"><b>가장 마음에 남은 것</b><br>${esc(S.fear)}</div><div class="card"><b>해 줄 수 있는 것 세 가지</b><br>${esc(S.prep).replace(/\n/g,"<br>")}</div>
+ ${DECK.map(c=>{ const a=S.a[c.id]||{m:{}}; return `<div class="yr"><b>${c.theme} · ${c.t}</b>${mem().map(m=>`<br><span class="fine">${esc(m.n)}</span> ${esc(a.m[m.i])}`).join("")}<br><b>조</b> ${esc(a.g)}</div>`; }).join("")}
+ ${API?`<button class="go" id="submit">${S.submitted?"✓ 교수님께 보냈습니다 (고치면 다시 누르세요)":"교수님께 제출"}</button>`:""}
+ <button class="go ghost" id="print">인쇄·PDF로 저장</button><button class="go ghost" id="again">처음부터 다시</button>`,
+ bind:()=>{ const sb=$("submit"); if(sb) sb.onclick=()=>{ S.submitted=true; sync(); sb.textContent="✓ 교수님께 보냈습니다 (고치면 다시 누르세요)"; };
+  $("print").onclick=()=>window.print(); $("again").onclick=()=>{ if(confirm("처음부터 다시 할까요? 쓴 내용이 지워집니다.")) init(); }; }};
+
+let timer=null; function syncSoon(){ clearTimeout(timer); timer=setTimeout(sync,3000); }
+function record(){ const ms=mem();
+ return {sid:S.sid,team:S.team,step:S.step,stepName:STEPS[S.step],submitted:S.submitted,members:ms.map(m=>m.n),
+  cards:DECK.filter(c=>S.a[c.id]).map(c=>({id:c.id,when:c.theme,title:c.t,members:Object.fromEntries(ms.map(m=>[m.n,(S.a[c.id].m||{})[m.i]||""])),group:S.a[c.id].g,info:!!S.info[c.id]})),
+  fear:S.fear,prep:S.prep,letters:S.sendLetter?Object.fromEntries(ms.map(m=>[m.n,S.letter[m.i]||""]).filter(x=>x[1])):{}}; }
+function sync(){ if(!API||!S||!S.sid) return; try{ fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(record())}); }catch(e){} }
+window.__state=()=>S;
+if(qs.has("manager")) manager4(); else init();
+})();
+
+function manager4(){
+  const $=id=>document.getElementById(id);
+  const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const qs=new URLSearchParams(location.search);
+  let key=qs.get("key")||"", rows=[], open=null, timer=null, last="", byCard=null;
+  const parse=r=>typeof r.data==="string"?JSON.parse(r.data||"{}"):(r.data||{});
+  function shell(){ $("main").innerHTML=`<p class="sub">20대의 고민 · 교수용</p><h1>매니저</h1>
+   ${API?"":`<div class="card hard">수집 주소가 설정되지 않았습니다. HTML 위쪽 <b>SHEET_URL</b>에 Apps Script 웹 앱 주소를 넣거나 주소 끝에 <b>&api=웹앱주소</b>를 붙이세요.</div>`}
+   <div class="mgrbar"><input id="key" type="password" placeholder="관리자 비밀번호" value="${esc(key)}"><button class="mini on" id="load">불러오기</button>
+   <label class="auto"><input type="checkbox" id="auto" checked> 20초마다 새로고침</label><button class="mini" id="csv">CSV 저장</button></div>
+   <p class="fine" id="stat"></p><div id="list"></div><div id="cardsel"></div><div id="detail"></div>`;
+   $("load").onclick=()=>{ key=$("key").value.trim(); load(); }; $("csv").onclick=csv;
+   $("auto").onchange=e=>{ clearInterval(timer); if(e.target.checked) timer=setInterval(load,20000); }; timer=setInterval(load,20000); if(key) load(); }
+  function load(){ if(!API||!key) return; const cb="mgr_cb_"+Date.now(); const sc=document.createElement("script");
+    window[cb]=data=>{ delete window[cb]; sc.remove(); if(data.error){ $("stat").textContent="비밀번호가 맞지 않습니다."; return; } rows=data.rows||[]; last=new Date().toLocaleTimeString("ko-KR"); draw(); };
+    sc.src=API+(API.includes("?")?"&":"?")+"key="+encodeURIComponent(key)+"&callback="+cb; sc.onerror=()=>{ $("stat").textContent="불러오지 못했습니다. 주소와 배포 설정(액세스: 모든 사용자)을 확인하세요."; }; document.body.appendChild(sc); }
+  window.__mgrDraw=r=>{ rows=r; last="테스트"; draw(); };
+  function draw(){ const L=rows.map(r=>({sid:r.sid,d:parse(r)})).sort((a,b)=>String(a.d.team).localeCompare(String(b.d.team),"ko"));
+    $("stat").textContent=`${L.length}개 조 · 마지막 갱신 ${last}`;
+    $("list").innerHTML=`<table class="res mgr"><tr><th>조</th><th>조원</th><th>단계</th><th>쓴 카드</th><th>제출</th></tr>${L.map((r,i)=>`<tr data-i="${i}" class="${open===r.sid?"me":""}"><td>${esc(r.d.team||"(이름 없음)")}</td><td>${esc((r.d.members||[]).join(", "))}</td><td>${esc(r.d.stepName)}</td><td>${(r.d.cards||[]).filter(c=>c.group).length}</td><td>${r.d.submitted?"✓":""}</td></tr>`).join("")}</table>`;
+    document.querySelectorAll("tr[data-i]").forEach(tr=>tr.onclick=()=>{ open=L[+tr.dataset.i].sid; byCard=null; draw(); });
+    $("cardsel").innerHTML=`<div class="seg" style="margin:10px 0"><span class="fine">주제별로 모든 조의 의견 보기:</span> ${CARDS.filter(c=>L.some(r=>(r.d.cards||[]).some(x=>x.id===c.id))).map(c=>`<button class="mini ${byCard===c.id?"on":""}" data-c="${c.id}">${c.theme}</button>`).join("")}</div>`;
+    document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ byCard=b.dataset.c; open=null; draw(); });
+    if(byCard){ const c=CARDS.find(x=>x.id===byCard); $("detail").innerHTML=`<div class="record"><h2>${c.theme} · ${c.t}</h2>${L.map(r=>{ const a=(r.d.cards||[]).find(x=>x.id===byCard); return a?`<div class="yr"><b>${esc(r.d.team)}</b><br>${esc(a.group)}${Object.entries(a.members||{}).map(([n,t])=>t?`<br><span class="fine">${esc(n)}</span> ${esc(t)}`:"").join("")}</div>`:""; }).join("")}</div>`; return; }
+    const o=L.find(r=>r.sid===open); $("detail").innerHTML=o?detail(o.d):`<p class="fine">조를 누르면 그 조의 기록 전체가, 고난 버튼을 누르면 모든 조의 의견이 모여 보입니다.</p>`; }
+  function detail(d){ return `<div class="record"><h2>${esc(d.team)}</h2><p class="fine">${esc((d.members||[]).join(", "))}</p>
+    ${(d.cards||[]).map(c=>`<div class="yr"><b>${esc(c.when)} · ${esc(c.title)}</b>${Object.entries(c.members||{}).map(([n,t])=>`<br><span class="fine">${esc(n)}</span> ${esc(t)}`).join("")}<br><b>조</b> ${esc(c.group)}</div>`).join("")}
+    ${d.fear?`<p><b>가장 마음에 남은 것</b> ${esc(d.fear)}</p>`:""}${d.prep?`<p><b>해 줄 수 있는 것 세 가지</b><br>${esc(d.prep).replace(/\n/g,"<br>")}</p>`:""}
+    ${Object.keys(d.letters||{}).length?`<p><b>3년 뒤의 나에게</b>${Object.entries(d.letters).map(([n,t])=>`<br><span class="fine">${esc(n)}</span> ${esc(t)}`).join("")}</p>`:""}</div>`; }
+  function csv(){ const head=["조","조원",...CARDS.flatMap(c=>[c.t+" (조)",c.t+" (개인)"]),"가장 마음에 남은 것","해 줄 수 있는 것","제출"];
+    const line=d=>[d.team,(d.members||[]).join(" / "),...CARDS.flatMap(c=>{ const a=(d.cards||[]).find(x=>x.id===c.id)||{}; return [a.group||"",Object.entries(a.members||{}).map(([n,t])=>n+": "+t).join(" | ")]; }),d.fear,d.prep,d.submitted?"Y":""].map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",");
+    const blob=new Blob(["﻿"+head.join(",")+"\n"+rows.map(r=>line(parse(r))).join("\n")],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="20대의고민_조별기록.csv"; a.click(); }
+  shell();
+}
+
+</script></body></html>
